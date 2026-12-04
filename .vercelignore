@@ -1,0 +1,6 @@
+# Server-side and tooling files that are not part of the static site. Keep the site's own files (index.html, css/, js/, the logos) out of this list.
+/worker/
+/server/
+/tools/
+/start.bat
+/server.mjs

@@ -1,0 +1,3 @@
+# Local Worker secrets and Wrangler-generated state
+worker/.dev.vars
+worker/.wrangler/

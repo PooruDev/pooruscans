@@ -1,0 +1,280 @@
+/* css/base.css — Design tokens, page background, glass surfaces, top bar and base layout. */
+:root {
+  --void: #08080a;
+  --charcoal: #131318;
+  --graphite: #1c1c22;
+  --glass: rgba(255, 255, 255, 0.045);
+  --glass-strong: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.09);
+  --hairline: rgba(255, 255, 255, 0.06);
+  --white: #f6f6f8;
+  --silver: #a8a8b3;
+  --dim: #6c6c78;
+  --violet: #e6e6ea;
+  --violet-2: #8f8f98;
+  --violet-glow: rgba(255, 255, 255, 0.45);
+  --violet-soft: rgba(255, 255, 255, 0.12);
+  --radius-xl: 32px;
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-sm: 10px;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html,
+body {
+  background:
+    radial-gradient(
+      ellipse 900px 500px at 18% -5%,
+      rgba(255, 255, 255, 0.16),
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 700px 600px at 85% 10%,
+      rgba(255, 255, 255, 0.1),
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse 1000px 700px at 50% 110%,
+      rgba(255, 255, 255, 0.1),
+      transparent 60%
+    ),
+    var(--void);
+  color: var(--white);
+  font-family: "Inter", sans-serif;
+  min-height: 100vh;
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+  /* clip (not hidden) so position: sticky keeps working */
+  overflow-x: clip;
+}
+::selection {
+  background: var(--violet-soft);
+  color: var(--white);
+}
+::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+.display {
+  font-family: "Instrument Sans", sans-serif;
+}
+.mono {
+  font-family: "JetBrains Mono", monospace;
+  letter-spacing: 0.04em;
+}
+
+/* ===== Ambient background aurora signature ===== */
+.aurora {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.55;
+  background:
+    conic-gradient(
+      from 210deg at 20% 20%,
+      transparent 0deg,
+      rgba(255, 255, 255, 0.1) 40deg,
+      transparent 120deg
+    ),
+    conic-gradient(
+      from 30deg at 90% 70%,
+      transparent 0deg,
+      rgba(255, 255, 255, 0.1) 60deg,
+      transparent 160deg
+    );
+  filter: blur(60px);
+  animation: auroraShift 22s ease-in-out infinite alternate;
+}
+@keyframes auroraShift {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate(-2%, 3%) rotate(4deg);
+  }
+}
+.noise {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.025;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.app {
+  --pad: 12px;
+  --nav-space: 0px;
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--pad);
+  padding: max(var(--pad), env(safe-area-inset-top, 0px))
+    max(var(--pad), env(safe-area-inset-right, 0px))
+    calc(var(--pad) + var(--nav-space))
+    max(var(--pad), env(safe-area-inset-left, 0px));
+  min-height: 100vh;
+  min-height: 100dvh;
+  max-width: none;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* ===== Glass base ===== */
+.glass {
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.055),
+    rgba(255, 255, 255, 0.015)
+  );
+  backdrop-filter: blur(28px) saturate(140%);
+  -webkit-backdrop-filter: blur(28px) saturate(140%);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.08) inset,
+    0 0 0 1px rgba(0, 0, 0, 0.2),
+    0 20px 60px -20px rgba(0, 0, 0, 0.6);
+  position: relative;
+}
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.18),
+    rgba(255, 255, 255, 0) 40%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Centered, width-constrained content area under the full-width nav */
+.content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  width: 100%;
+  max-width: 1400px;
+  margin-inline: auto;
+  min-width: 0;
+}
+
+/* Powered by Toroka card (right column) */
+.membership {
+  display: block;
+  border-radius: 22px;
+  padding: 20px 18px;
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.16),
+    rgba(24, 24, 26, 0.6)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 20px 50px -22px rgba(255, 255, 255, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.crystal {
+  position: absolute;
+  top: -18px;
+  right: -14px;
+  width: 90px;
+  height: 90px;
+  background: conic-gradient(
+    from 45deg,
+    rgba(255, 255, 255, 0.5),
+    rgba(255, 255, 255, 0.6),
+    transparent 70%
+  );
+  clip-path: polygon(50% 0%, 90% 30%, 78% 90%, 22% 90%, 10% 30%);
+  filter: blur(1px) drop-shadow(0 0 22px rgba(255, 255, 255, 0.75));
+  opacity: 0.85;
+  animation: floaty 5s ease-in-out infinite;
+}
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(6deg);
+  }
+}
+.membership .eyebrow {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--violet);
+  font-weight: 600;
+}
+.membership h4 {
+  font-size: 19px;
+  margin: 8px 0 4px;
+  font-weight: 600;
+}
+.membership p {
+  font-size: 12px;
+  color: var(--silver);
+  line-height: 1.5;
+  margin-bottom: 16px;
+  max-width: 180px;
+}
+.cta-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 11px;
+  border-radius: 13px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(135deg, #fff, #f2f2f4);
+  color: #121212;
+  font-weight: 600;
+  font-size: 13px;
+  box-shadow: 0 8px 20px -6px rgba(255, 255, 255, 0.35);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+@media (hover: hover) {
+  .cta-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px -6px rgba(255, 255, 255, 0.5);
+  }
+}
+

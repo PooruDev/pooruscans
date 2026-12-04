@@ -1,0 +1,611 @@
+/* css/nav-mobile.css — Tablet and mobile navigation: compact header, search and sliding sidebar. */
+/* ===================== TABLET & MOBILE NAVIGATION =====================
+   Below 1024px: a compact one-row header (menu button + logo on the left, search / theme / notifications /
+   profile on the right) and a sliding sidebar that holds the page links, account and preferences.
+   From 1024px up everything here is switched off, so the desktop header is exactly as it was. */
+.tb-brand,
+.nd,
+.search-x {
+  display: none;
+}
+@media (max-width: 1023.98px) {
+  /* ---- compact header ---- */
+  .topbar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: auto;
+    min-height: 0;
+    padding: 8px 10px;
+    border-radius: 22px;
+    position: relative; /* static in the page flow: scrolls away with the content (the search field is positioned against it) */
+    z-index: 30;
+    background: rgba(16, 16, 21, 0.8);
+  }
+  html[data-theme="light"] .topbar.glass {
+    background: rgba(248, 248, 251, 0.86);
+  }
+  .topbar .tabs {
+    display: none; /* the page links live in the sidebar now; the element stays in the DOM, the page script keeps it in sync */
+  }
+  .topbar .icon-btn,
+  .topbar .avatar,
+  .nav-toggle {
+    width: 40px;
+    height: 40px;
+  }
+  .topbar .icon-btn,
+  .topbar .avatar,
+  .topbar .search {
+    order: 1;
+  }
+  .tb-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    order: 0;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .tb-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--white);
+    font: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tb-logo:focus-visible,
+  .nav-toggle:focus-visible,
+  .nd-item:focus-visible {
+    outline: 2px solid var(--silver);
+    outline-offset: 2px;
+  }
+  .tb-logo img {
+    display: block;
+    height: 34px;
+    width: auto;
+    background: none;
+    border: 0;
+    box-shadow: none;
+  }
+  .tb-logo .for-light,
+  html[data-theme="light"] .tb-logo .for-dark {
+    display: none;
+  }
+  html[data-theme="light"] .tb-logo .for-light {
+    display: block;
+  }
+  .tb-name {
+    display: none;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+  .tb-name i {
+    font-style: normal;
+    color: var(--dim);
+  }
+  @media (min-width: 480px) {
+    .tb-name {
+      display: inline;
+    }
+  }
+
+  /* menu button (hamburger -> X) */
+  .nav-toggle {
+    appearance: none;
+    -webkit-appearance: none;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    margin: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--hairline);
+    color: var(--silver);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background 0.25s ease,
+      border-color 0.25s ease,
+      color 0.25s ease;
+  }
+  html[data-theme="light"] .nav-toggle {
+    background: rgba(0, 0, 0, 0.04);
+  }
+  @media (hover: hover) {
+    .nav-toggle:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.2);
+      color: var(--white);
+    }
+    html[data-theme="light"] .nav-toggle:hover {
+      background: rgba(0, 0, 0, 0.09);
+      border-color: rgba(0, 0, 0, 0.22);
+    }
+  }
+  .nt-bars {
+    position: relative;
+    display: block;
+    width: 18px;
+    height: 14px;
+  }
+  .nt-bars i {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition:
+      transform 0.45s cubic-bezier(0.65, 0, 0.35, 1),
+      opacity 0.2s ease;
+  }
+  .nt-bars i:nth-child(1) {
+    top: 0;
+  }
+  .nt-bars i:nth-child(2) {
+    top: 6px;
+  }
+  .nt-bars i:nth-child(3) {
+    top: 12px;
+  }
+  /* while the sidebar is up, the real button is replaced by the X that sits in exactly the same spot */
+  html.nd-on .topbar .nav-toggle {
+    visibility: hidden;
+  }
+
+  /* ---- search: an icon on phones that opens a full-width field, an inline field on tablets ---- */
+  .topbar .search {
+    flex: 0 1 340px;
+    min-width: 0;
+    height: 42px;
+    padding: 0 14px;
+    margin-left: auto;
+    border-radius: 20px;
+  }
+  @media (min-width: 640px) {
+    .topbar .tb-brand {
+      flex: 0 0 auto;
+      margin-right: 6px;
+    }
+  }
+  @media (max-width: 639.98px) {
+    .topbar .search {
+      position: relative;
+      flex: none;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      margin-left: 0;
+      gap: 0;
+      justify-content: center;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+    .topbar .search svg {
+      width: 16px;
+      height: 16px;
+      color: var(--silver);
+      pointer-events: none;
+    }
+    /* collapsed: the real input is stretched, invisible, over the icon, so a tap (or Tab) focuses it and opens the field */
+    .topbar:not(.search-open) .search input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+    .topbar .search.has-q::after {
+      content: "";
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--violet);
+      box-shadow: 0 0 6px var(--violet-glow);
+      pointer-events: none;
+    }
+    .topbar.search-open > :not(.search) {
+      visibility: hidden;
+    }
+    .topbar.search-open .search {
+      position: absolute;
+      inset: 8px 10px;
+      z-index: 2;
+      width: auto;
+      height: auto;
+      gap: 10px;
+      padding: 0 6px 0 14px;
+      justify-content: flex-start;
+      border-radius: 18px;
+      background: var(--charcoal);
+      border-color: var(--glass-border);
+      cursor: text;
+    }
+    .topbar.search-open .search::after {
+      display: none;
+    }
+    .topbar.search-open .search-x {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: var(--glass-strong);
+      color: var(--silver);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .search-x svg {
+      width: 14px;
+      height: 14px;
+      color: inherit;
+    }
+  }
+  @media (max-width: 359.98px) {
+    .topbar {
+      gap: 4px;
+      padding-inline: 8px;
+    }
+    .topbar .icon-btn,
+    .topbar .avatar,
+    .topbar .search,
+    .nav-toggle {
+      width: 36px;
+      height: 36px;
+    }
+    .topbar .search {
+      height: 36px;
+    }
+    .tb-logo img {
+      height: 30px;
+    }
+  }
+
+  /* ---- sidebar ---- */
+  .nd {
+    --nd-w: min(max(280px, 72vw), 92vw);
+    --nd-x: 12px;
+    --nd-y: 10px;
+    --nd-s: 40px;
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 65; /* above the page, below the Toroka sheets (70) and nothing else */
+    visibility: hidden;
+    pointer-events: none;
+  }
+  @media (min-width: 640px) {
+    .nd {
+      --nd-w: min(65vw, 480px);
+    }
+  }
+  .nd.nd-on {
+    visibility: visible;
+  }
+  .nd-scrim {
+    position: absolute;
+    inset: 0;
+    background: rgba(4, 4, 8, 0.62);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+    opacity: 0;
+    touch-action: none;
+    transition: opacity 0.4s ease;
+  }
+  html[data-theme="light"] .nd-scrim {
+    background: rgba(20, 20, 36, 0.42);
+  }
+  .nd.nd-open .nd-scrim {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  /* two plain layers sweep in just ahead of the panel (the staggered-menu look); once it has landed they are hidden behind it */
+  .nd-layer,
+  .nd-panel {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: var(--nd-w);
+    transform: translate3d(-101%, 0, 0);
+    will-change: transform;
+    transition: transform 0.4s cubic-bezier(0.5, 0, 0.75, 0);
+  }
+  .nd-l1 {
+    background: var(--dim);
+  }
+  .nd-l2 {
+    background: var(--graphite);
+  }
+  .nd.nd-open .nd-layer,
+  .nd.nd-open .nd-panel {
+    transform: none;
+    transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .nd.nd-open .nd-l1 {
+    transition-delay: 0s;
+  }
+  .nd.nd-open .nd-l2 {
+    transition-delay: 0.07s;
+  }
+  .nd.nd-open .nd-panel {
+    transition-delay: 0.14s;
+  }
+  .nd-panel {
+    display: block;
+    overflow: hidden;
+    outline: 0;
+    background:
+      linear-gradient(180deg, var(--glass-strong), transparent 260px),
+      var(--charcoal);
+    border-right: 1px solid var(--glass-border);
+    box-shadow: 30px 0 80px -30px rgba(0, 0, 0, 0.7);
+    pointer-events: none;
+  }
+  .nd.nd-open .nd-panel {
+    pointer-events: auto;
+  }
+  .nd-brand {
+    position: absolute;
+    top: var(--nd-y);
+    left: calc(var(--nd-x) + var(--nd-s) + 8px);
+    height: var(--nd-s);
+    display: flex;
+    align-items: center;
+  }
+  .nd-scroll {
+    position: absolute;
+    top: calc(var(--nd-y) + var(--nd-s) + 12px);
+    right: 0;
+    bottom: 0;
+    left: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    padding: 0 12px calc(24px + env(safe-area-inset-bottom, 0px))
+      max(12px, env(safe-area-inset-left, 0px));
+    border-top: 1px solid var(--hairline);
+  }
+  .nd-label {
+    margin: 0;
+    padding: 20px 14px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--dim);
+  }
+  .nd-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 2px;
+  }
+  /* staggered entrance: each row fades and slides in a beat after the one above it */
+  .nd-li,
+  .nd-label {
+    opacity: 0;
+    transform: translate3d(-18px, 0, 0);
+    transition: opacity 0.2s ease;
+  }
+  .nd.nd-open .nd-li,
+  .nd.nd-open .nd-label {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.4s ease,
+      transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(0.16s + var(--i, 0) * 0.03s);
+  }
+  .nd-item {
+    appearance: none;
+    -webkit-appearance: none;
+    position: relative;
+    width: 100%;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 14px;
+    background: transparent;
+    color: var(--silver);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background 0.25s ease,
+      color 0.25s ease,
+      transform 0.25s ease;
+  }
+  .nd-item svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
+  }
+  .nd-item:active {
+    background: var(--glass-strong);
+  }
+  @media (hover: hover) {
+    .nd-item:hover {
+      background: var(--glass-strong);
+      color: var(--white);
+      transform: translateX(3px);
+    }
+  }
+  .nd-item[aria-current="page"] {
+    background: var(--glass-strong);
+    color: var(--white);
+    box-shadow: inset 0 0 0 1px var(--glass-border);
+  }
+  .nd-item[aria-current="page"]::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 14px;
+    bottom: 14px;
+    width: 3px;
+    border-radius: 3px;
+    background: var(--white);
+  }
+  .nd-badge {
+    margin-left: auto;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--violet);
+    box-shadow: 0 0 6px var(--violet-glow);
+  }
+  .nd-badge[hidden] {
+    display: none;
+  }
+  .nd-theme .i-sun,
+  html[data-theme="light"] .nd-theme .i-moon {
+    display: none;
+  }
+  html[data-theme="light"] .nd-theme .i-sun {
+    display: block;
+  }
+  .nd-sw {
+    position: relative;
+    flex: none;
+    margin-left: auto;
+    width: 42px;
+    height: 24px;
+    border-radius: 999px;
+    background: var(--glass-strong);
+    border: 1px solid var(--glass-border);
+    transition: background 0.3s ease;
+  }
+  .nd-sw::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--silver);
+    transition:
+      transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      background 0.3s ease;
+  }
+  .nd-theme[aria-checked="true"] .nd-sw {
+    background: var(--violet-soft);
+  }
+  .nd-theme[aria-checked="true"] .nd-sw::after {
+    transform: translateX(18px);
+    background: var(--white);
+  }
+  /* the X: same button, same spot as the hamburger, above the sidebar */
+  .nd-x {
+    position: fixed;
+    z-index: 3;
+    left: var(--nd-x);
+    top: var(--nd-y);
+    width: var(--nd-s);
+    height: var(--nd-s);
+    color: var(--white);
+    visibility: hidden;
+  }
+  .nd.nd-on .nd-x {
+    display: inline-flex;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  .nd:not(.nd-open) .nd-x {
+    pointer-events: none;
+  }
+  .nd.nd-open .nt-bars i:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+  }
+  .nd.nd-open .nt-bars i:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0.2);
+  }
+  .nd.nd-open .nt-bars i:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+  body.nd-lock {
+    position: fixed;
+    top: var(--nd-lock-y, 0);
+    left: 0;
+    right: 0;
+    width: 100%;
+  }
+  body.reading .nd,
+  body.reading .nd-x {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nd-layer {
+      display: none;
+    }
+    .nd-panel,
+    .nd.nd-open .nd-panel,
+    .nd-scrim,
+    .nt-bars i,
+    .nd-li,
+    .nd.nd-open .nd-li,
+    .nd.nd-open .nd-label {
+      transition-duration: 0.01s;
+      transition-delay: 0s;
+    }
+    .nd-li,
+    .nd-label {
+      transform: none;
+    }
+  }
+}
+/* Tablet & mobile header: only menu, logo, search and profile remain.
+   Theme and notifications live in the sidebar below 1024px; the desktop bar is unchanged. */
+@media (max-width: 1023.98px) {
+  .topbar > .icon-btn {
+    display: none;
+  }
+}
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 600;
+  color: #111;
+  cursor: pointer;
+}
+/* the sidebar is a tablet/phone feature: if the window grows past 1024px the page script closes it, and none of it shows */
+@media (min-width: 1024px) {
+  .nd,
+  .nd-x,
+  .tb-brand,
+  .nav-toggle {
+    display: none !important;
+  }
+}
+

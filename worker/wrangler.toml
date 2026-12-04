@@ -1,0 +1,22 @@
+name = "pooru-api"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+# Explicit site origins allowed to call this Worker (no trailing slash). Add preview origins only when needed.
+ALLOWED_ORIGINS = "https://pooruscans-seven.vercel.app,https://pooruscans.vercel.app"
+UA = "PooruScans/1.0 (+edge proxy)"
+
+# ---- Chapter uploads (optional; see UPLOADS.md). Uncomment after creating the bucket and database, then `npx wrangler deploy`. ----
+# Secret (never put it in this file):  npx wrangler secret put POORU_ADMIN_TOKEN     (20+ random characters)
+# [[r2_buckets]]
+# binding = "UPLOADS_BUCKET"
+# bucket_name = "pooru-uploads"
+#
+# [[d1_databases]]
+# binding = "UPLOADS_DB"
+# database_name = "pooru-uploads"
+# database_id = "PASTE-THE-ID-PRINTED-BY-wrangler-d1-create"
+#
+# [triggers]
+# crons = ["17 * * * *"]   # hourly clean-up of unfinished uploads
