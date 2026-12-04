@@ -26,6 +26,13 @@ r = await R("/api/md/at-home/server/abc"); ok(r.headers.get("cache-control") ===
 r = await R("/api/al", { method: "POST", body: "{}", headers: { Origin: FRONT } }); ok(r.status === 307 && r.headers.get("location") === "https://graphql.anilist.co" && r.headers.get("access-control-allow-origin") === FRONT, "AniList redirect includes CORS");
 r = await R("/api/al"); ok(r.status === 405, "AL GET refused");
 r = await R("/api/al", { method: "POST", body: "x".repeat(70000), headers: { Origin: FRONT } }); ok(r.status === 413 && r.headers.get("access-control-allow-origin") === FRONT, "oversized request error includes CORS");
+r = await R("/api/uploads/titles/1/releases", { headers: { Origin: FRONT } });
+let body = await r.json();
+ok(r.status === 200 && Array.isArray(body.releases) && body.releases.length === 0, "unconfigured uploads return an empty release list");
+const emptyDb = { prepare: () => ({ bind: () => ({ all: async () => ({ results: [] }) }) }) };
+r = await w.fetch(new Request("https://w.dev/api/uploads/titles/1/releases", { headers: { Origin: FRONT } }), { ...env, UPLOADS_DB: emptyDb, UPLOADS_BUCKET: {} });
+body = await r.json();
+ok(r.status === 200 && body.enabled === true && Array.isArray(body.releases) && body.releases.length === 0, "title without uploaded releases returns an empty list");
 r = await R("/api/img?u=" + encodeURIComponent("https://uploads.mangadex.org/covers/a.jpg"), { headers: { Origin: FRONT } }); ok(r.status === 200 && r.headers.get("content-type") === "image/png" && r.headers.get("access-control-allow-origin") === FRONT, "image response includes CORS");
 for (const u of ["http://uploads.mangadex.org/a", "https://evilmangadex.org/a", "https://mangadex.org.evil.com/a", "https://127.0.0.1/a", "https://uploads.mangadex.org:8443/a"]) { r = await R("/api/img?u=" + encodeURIComponent(u)); ok(r.status === 403, "img refused " + u); }
 r = await R("/api/report", { method: "POST", body: "{}" }); ok(r.status === 204, "report 204");
